@@ -575,8 +575,21 @@ async function drawIcon(ctx: CanvasRenderingContext2D, icon: PortraitIcon, x: nu
       await drawBottomHalf(ctx, secondIcon, second, x, y, size)
 
       drawDiagonal(ctx, x, y, size)
+    } else if (icon.others.length == 2) {
+      // 3 images
+      await drawYTopLeft(ctx, icon, baseImage, x, y, size)
+
+      const secondIcon = icon.others[0]
+      const second = await loadImage(secondIcon.path)
+      await drawYTopRight(ctx, secondIcon, second, x, y, size)
+
+      const thirdIcon = icon.others[1]
+      const third = await loadImage(thirdIcon.path)
+      await drawYBottom(ctx, thirdIcon, third, x, y, size)
+
+      drawYLines(ctx, x, y, size)
     } else {
-      // 3/4 images
+      // 4 images
       await drawTopCenter(ctx, icon, baseImage, x, y, size)
 
       const secondIcon = icon.others[0]
@@ -585,24 +598,15 @@ async function drawIcon(ctx: CanvasRenderingContext2D, icon: PortraitIcon, x: nu
 
       const thirdIcon = icon.others[1]
       const third = await loadImage(thirdIcon.path)
-      if (icon.others.length == 2) {
-        // 3 images
-        await drawBottomHalf(ctx, thirdIcon, third, x, y, size)
+      await drawRightCenter(ctx, thirdIcon, third, x, y, size)
 
-        drawDiagonal(ctx, x, y, size)
-        drawTLHalfDiagonal(ctx, x, y, size)
-      } else {
-        // 4 images
-        await drawRightCenter(ctx, thirdIcon, third, x, y, size)
+      const fourthIcon = icon.others[2]
+      const fourth = await loadImage(fourthIcon.path)
 
-        const fourthIcon = icon.others[2]
-        const fourth = await loadImage(fourthIcon.path)
+      await drawBottomCenter(ctx, fourthIcon, fourth, x, y, size)
 
-        await drawBottomCenter(ctx, fourthIcon, fourth, x, y, size)
-
-        drawDiagonal(ctx, x, y, size)
-        drawTLDiagonal(ctx, x, y, size)
-      }
+      drawDiagonal(ctx, x, y, size)
+      drawTLDiagonal(ctx, x, y, size)
     }
 
   } else {
@@ -769,6 +773,77 @@ async function drawBottomCenter(ctx: CanvasRenderingContext2D, icon: PortraitIco
     await drawImg(ctx, icon, img, x + half - smaller / 2, y + size - smaller, smaller)
   }
   ctx.restore()
+}
+
+async function drawYTopLeft(ctx: CanvasRenderingContext2D, icon: PortraitIcon, img: HTMLImageElement, x: number, y: number, size: number) {
+  const half = size / 2
+  ctx.save()
+  ctx.beginPath()
+  ctx.moveTo(x, y)
+  ctx.lineTo(x + half, y)
+  ctx.lineTo(x + half, y + half)
+  ctx.lineTo(x, y + size)
+  ctx.lineTo(x, y)
+  ctx.clip()
+  if (icon.full) {
+    await drawImg(ctx, icon, img, x, y, size)
+  } else {
+    await drawImg(ctx, icon, img, x, y, half)
+  }
+  ctx.restore()
+}
+
+async function drawYTopRight(ctx: CanvasRenderingContext2D, icon: PortraitIcon, img: HTMLImageElement, x: number, y: number, size: number) {
+  const half = size / 2
+  ctx.save()
+  ctx.beginPath()
+  ctx.moveTo(x + half, y)
+  ctx.lineTo(x + size, y)
+  ctx.lineTo(x + size, y + size)
+  ctx.lineTo(x + half, y + half)
+  ctx.lineTo(x + half, y)
+  ctx.clip()
+  if (icon.full) {
+    await drawImg(ctx, icon, img, x, y, size)
+  } else {
+    await drawImg(ctx, icon, img, x + half, y, half)
+  }
+  ctx.restore()
+}
+
+async function drawYBottom(ctx: CanvasRenderingContext2D, icon: PortraitIcon, img: HTMLImageElement, x: number, y: number, size: number) {
+  const half = size / 2
+  const smaller = half * 0.9
+  ctx.save()
+  ctx.beginPath()
+  ctx.moveTo(x, y + size)
+  ctx.lineTo(x + half, y + half)
+  ctx.lineTo(x + size, y + size)
+  ctx.lineTo(x, y + size)
+  ctx.clip()
+  if (icon.full) {
+    await drawImg(ctx, icon, img, x, y, size)
+  } else {
+    await drawImg(ctx, icon, img, x + half - smaller / 2, y + size - smaller, smaller)
+  }
+  ctx.restore()
+}
+
+function drawYLines(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  const half = size / 2
+  ctx.strokeStyle = "#FFFFFF"
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  // Linea vertical superior
+  ctx.moveTo(x + half, y + lineOffset)
+  ctx.lineTo(x + half, y + half)
+  // Diagonal izquierda
+  ctx.moveTo(x + half, y + half)
+  ctx.lineTo(x + lineOffset, y + size - lineOffset)
+  // Diagonal derecha
+  ctx.moveTo(x + half, y + half)
+  ctx.lineTo(x + size - lineOffset, y + size - lineOffset)
+  ctx.stroke()
 }
 function drawDiagonal(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
   ctx.strokeStyle = "#FFFFFF"

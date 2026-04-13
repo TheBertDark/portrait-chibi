@@ -210,31 +210,30 @@ export default function PortraitGenerator({
     // Identificar si es artefacto o arma
     const isArtifact = icon.path.includes('/artifacts/icon/')
     const isWeapon = icon.path.includes('/weapons/icon_ascended/')
-    if (multi && (isArtifact || isWeapon)) {
-      if (!active[active.length - 1]) {
-        setActive([icon])
-        return
-      }
-      const last = { ...active[active.length - 1] }
-      if (isArtifact) {
-        // Agregar artefacto (pueden ser varios)
-        if (!last.artifacts) last.artifacts = []
-        last.artifacts.push(icon)
-        setActive([...active.slice(0, active.length - 1), last])
-        return
-      } else if (isWeapon) {
-        // Solo un arma, reemplaza si ya hay y aplica refinamiento
-        last.weapon = { ...icon, refinement: selectedRefinement }
-        setActive([...active.slice(0, active.length - 1), last])
-        return
-      }
-    }
     if (multi) {
       if (!active[active.length - 1]) {
         setActive([icon])
         return
       }
-      const last = Object.assign({}, active[active.length - 1])
+      const last = { ...active[active.length - 1] }
+      const isMainArtifact = last.path.includes('/artifacts/icon/')
+      const isMainWeapon = last.path.includes('/weapons/icon_ascended/')
+
+      if (isArtifact && !isMainArtifact && !isMainWeapon) {
+        // Agregar artefacto (pueden ser varios) como badges
+        if (!last.artifacts) last.artifacts = []
+        last.artifacts.push(icon)
+        setActive([...active.slice(0, active.length - 1), last])
+        return
+      } else if (isWeapon && !isMainArtifact && !isMainWeapon) {
+        // Solo un arma, reemplaza si ya hay y aplica refinamiento
+        last.weapon = { ...icon, refinement: selectedRefinement }
+        setActive([...active.slice(0, active.length - 1), last])
+        return
+      }
+
+      // Para cualquier otro caso (personajes, o si el principal es un artefacto y agregamos artefacto/arma)
+      // se divide el slot usando 'others'
       if (!last.others) last.others = []
       if (last.others.length < 3) {
         last.others.push(icon)
