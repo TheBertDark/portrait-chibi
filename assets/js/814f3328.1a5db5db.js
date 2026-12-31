@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkportrait_chibi)?globalThis.webpackChunkportrait_chibi:globalThis.webpackChunkportrait_chibi=[]).push([[472],{5513(i){i.exports=JSON.parse('{"title":"Recent posts","items":[]}')}}]);

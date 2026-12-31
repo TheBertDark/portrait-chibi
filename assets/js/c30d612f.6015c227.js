@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkportrait_chibi)?globalThis.webpackChunkportrait_chibi:globalThis.webpackChunkportrait_chibi=[]).push([[730],{3960(a){a.exports=JSON.parse('{"metadata":{"permalink":"/portrait-chibi/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
