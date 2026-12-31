@@ -5,8 +5,10 @@ const { themes } = require("prism-react-renderer");
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.dracula;
 
-const math = require("remark-math");
-const katex = require("rehype-katex");
+const mathModule = require("remark-math");
+const katexModule = require("rehype-katex");
+const math = mathModule.default || mathModule;
+const katex = katexModule.default || katexModule;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -15,8 +17,12 @@ const config = {
   url: "http://github.com",
   baseUrl: "/portrait-chibi/",
   onBrokenLinks: "warn",
-  onBrokenMarkdownLinks: "warn",
   onBrokenAnchors: "warn",
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "warn",
+    },
+  },
   favicon: "img/favicon.ico",
 
   // GitHub pages deployment config.
@@ -33,6 +39,10 @@ const config = {
     defaultLocale: "en",
     locales: ["en"],
   },
+
+  stylesheets: [
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&display=swap",
+  ],
 
   presets: [
     [
@@ -69,6 +79,12 @@ const config = {
         items: [
           {
             type: "doc",
+            docId: "portraits",
+            position: "left",
+            label: "Portrait Studio",
+          },
+          {
+            type: "doc",
             docId: "README",
             position: "left",
             label: "DarkJake",
@@ -84,21 +100,33 @@ const config = {
         style: "dark",
         links: [
           {
-            title: "Teoriti Carcher ツ",
+            title: "Studio",
             items: [
               {
-                label: "Home",
-                to: "/",
+                label: "Portrait Studio",
+                to: "/portraits",
               },
               {
-                label: "Excelverso 2.0",
-                href: "https://discord.gg/YENa4TDxhu",
+                label: "Khaenri Online",
+                href: "https://www.khaenri.online/",
+              },
+              {
+                label: "gcsim to Multi-Opt",
+                href: "https://thebertdark.github.io/gcsim-to-multiopt/",
+              },
+              {
+                label: "About DarkJake",
+                to: "/",
               },
             ],
           },
           {
-            title: "Support me",
+            title: "Community",
             items: [
+              {
+                label: "Discord — Excelverso 2.0",
+                href: "https://discord.gg/YENa4TDxhu",
+              },
               {
                 label: "YouTube",
                 href: "https://www.youtube.com/channel/UCD3WTgiVRYHquaeXrojhyTg",
@@ -107,13 +135,19 @@ const config = {
                 label: "TikTok",
                 href: "https://www.tiktok.com/@animadogi",
               },
+            ],
+          },
+          {
+            title: "Support",
+            items: [
               {
-                label: "Ko-fi",
+                label: "Buy me a Ko-fi",
                 href: "https://ko-fi.com/darkjake",
               },
             ],
           },
         ],
+        copyright: `© ${new Date().getFullYear()} DarkJake • Portrait Cards Studio — Genshin Impact assets belong to HoYoverse.`,
       },
       colorMode: {
         defaultMode: "dark",

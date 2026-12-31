@@ -1,39 +1,46 @@
-import React from "react"
-
+import React from 'react'
 import { PortraitIcon } from '.'
 
-export default function CharSelector({ icons, onClick, onCtrlClick }: { icons: PortraitIcon[], onClick: (icon: PortraitIcon, multi: boolean, note: boolean) => void, onCtrlClick?: (icon: PortraitIcon) => void }) {
-  return <div style={{
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "3px",
-    alignItems: "center"
-  }}>
-    {icons.map(icon => {
-      const { name, path, elementalIcon, rarityClass } = icon
-
-      return <div key={name} style={({
-        position: "relative",
-        display: "inline-block",
-        margin: "2px"
-      })}>
-        <img alt={name} title={name}
-          src={path}
-          width={128} height={128}
-          className={`${rarityClass || 'portrait-icon-hover'}`}
-          style={({
-            cursor: "pointer"
-          })}
-          onClick={(e) => e.ctrlKey && onCtrlClick ? onCtrlClick(icon) : onClick(icon, e.shiftKey, e.altKey)}
-        />
-        {elementalIcon && <img 
-          src={elementalIcon.path}
-          width={32} height={32}
-          style={({
-            position: "absolute",
-            left: "0px"
-          })}
-        />}
-      </div>
-    })}</div>
+interface CharSelectorProps {
+  icons: PortraitIcon[]
+  onClick: (icon: PortraitIcon, multi: boolean, note: boolean) => void
 }
+
+const CharSelector = React.memo(function CharSelector({ icons, onClick }: CharSelectorProps) {
+  return (
+    <div className="pg-icon-grid">
+      {icons.map((icon) => {
+        const { name, path, elementalIcon, rarityClass } = icon
+        const displayName = name.replace(/_/g, ' ')
+        const cardRarityModifier = rarityClass
+          ? `pg-icon-card--${rarityClass.replace('bg-', '')}`
+          : ''
+
+        return (
+          <button
+            key={name}
+            type="button"
+            className={`pg-icon-card ${cardRarityModifier}`}
+            title={displayName}
+            aria-label={displayName}
+            onClick={(e) => onClick(icon, e.shiftKey, e.altKey)}
+          >
+            <div className={`pg-icon-img-wrap ${rarityClass || ''}`}>
+              <img alt={displayName} src={path} loading="lazy" className="pg-icon-img" />
+              {elementalIcon && (
+                <img
+                  src={elementalIcon.path}
+                  alt={elementalIcon.name}
+                  className="pg-icon-element"
+                />
+              )}
+            </div>
+            <span className="pg-icon-label">{displayName}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+})
+
+export default CharSelector

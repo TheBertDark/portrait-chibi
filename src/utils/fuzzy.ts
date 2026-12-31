@@ -1,6 +1,6 @@
 export function findFuzzyBestCandidates(target: string[], search: string, amount: number): string[] {
     const cleaned = searchClean(search)
-    const found = target.find(t => searchClean(t) == search)
+    const found = target.find(t => searchClean(t) === cleaned)
     if (found)
         return [found]
 
